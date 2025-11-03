@@ -1,0 +1,168 @@
+{
+  "cache_strategy": {
+    "description": "Caching strategy for DataScale backend development with Claude Code",
+    "version": "1.0.0"
+  },
+  "primary_contexts": {
+    "description": "High-priority contexts that should always be cached",
+    "items": [
+      {
+        "name": "CLAUDE.md",
+        "path": "CLAUDE.md",
+        "priority": "critical",
+        "reason": "Main project overview, implemented features, and pending tasks",
+        "cache_duration_minutes": 240,
+        "auto_preload": true
+      },
+      {
+        "name": "Backend Implementation Guide",
+        "path": ".claude/context/BACKEND_IMPLEMENTATION_GUIDE.md",
+        "priority": "high",
+        "reason": "Core patterns for FastAPI, SQLAlchemy, and service layer",
+        "cache_duration_minutes": 180,
+        "auto_preload": true
+      },
+      {
+        "name": "SQLAlchemy Patterns",
+        "path": ".claude/rules/SQLALCHEMY.md",
+        "priority": "high",
+        "reason": "Database patterns for Neon PostgreSQL",
+        "cache_duration_minutes": 180,
+        "auto_preload": true
+      }
+    ]
+  },
+  "feature_contexts": {
+    "description": "Feature-specific contexts loaded on demand",
+    "items": [
+      {
+        "name": "Complete SaaS Architecture",
+        "path": ".claude/context/COMPLETE_SAAS_ARCHITECTURE.md",
+        "priority": "medium",
+        "triggers": ["architecture", "design", "database schema", "system design"],
+        "cache_duration_minutes": 60
+      },
+      {
+        "name": "Deployment Strategy",
+        "path": ".claude/context/DEPLOYMENT_AND_BUSINESS_STRATEGY.md",
+        "priority": "low",
+        "triggers": ["deploy", "infrastructure", "devops", "production"],
+        "cache_duration_minutes": 45
+      },
+      {
+        "name": "Quick Start Guide",
+        "path": ".claude/context/Quick_Start _Guide.md",
+        "priority": "low",
+        "triggers": ["getting started", "setup", "quickstart"],
+        "cache_duration_minutes": 45
+      }
+    ]
+  },
+  "skills_cache": {
+    "description": "Custom skills for specific implementation patterns",
+    "preload": true,
+    "auto_warmup_on_startup": true,
+    "items": [
+      {
+        "name": "FastAPI Endpoint Creation",
+        "path": ".claude/skills/fastapi-endpoint.md",
+        "triggers": ["endpoint", "api", "route", "crud"],
+        "cache_duration_minutes": 120,
+        "priority": "high"
+      },
+      {
+        "name": "Neon Database Operations",
+        "path": ".claude/skills/neon-database-operations.md",
+        "triggers": ["database", "query", "migration", "jsonb", "neon"],
+        "cache_duration_minutes": 120,
+        "priority": "high"
+      },
+      {
+        "name": "Quality Assurance Pipeline",
+        "path": ".claude/skills/quality-assurance-pipeline.md",
+        "triggers": ["qa", "quality", "review", "audit"],
+        "cache_duration_minutes": 120,
+        "priority": "medium"
+      },
+      {
+        "name": "Task Routing & Celery",
+        "path": ".claude/skills/task-routing-celery.md",
+        "triggers": ["celery", "task queue", "background", "routing"],
+        "cache_duration_minutes": 120,
+        "priority": "medium"
+      },
+      {
+        "name": "Dynamic Pricing",
+        "path": ".claude/skills/dynamic-pricing.md",
+        "triggers": ["pricing", "cost", "payment", "earnings"],
+        "cache_duration_minutes": 120,
+        "priority": "medium"
+      }
+    ]
+  },
+  "code_reference_cache": {
+    "description": "Frequently accessed code patterns",
+    "items": [
+      "app/core/tenant.py - Tenant isolation patterns",
+      "app/core/security.py - Authentication and JWT",
+      "app/db/session.py - Neon PostgreSQL async connection",
+      "app/workers/celery_app.py - Celery configuration",
+      "app/services/ - Service layer implementations"
+    ]
+  },
+  "invalidation_rules": {
+    "on_file_change": [
+      "CLAUDE.md",
+      "app/models/*.py",
+      "app/schemas/*.py"
+    ],
+    "on_git_commit": true,
+    "on_manual_request": true
+  },
+  "performance_settings": {
+    "max_cache_size_mb": 50,
+    "compression_enabled": true,
+    "smart_preloading": {
+      "enabled": true,
+      "analyze_recent_queries": true,
+      "session_learning": true,
+      "warmup_on_project_open": true,
+      "warmup_script": "~/.claude/cache/warmup-project.sh"
+    },
+    "cache_first_priority": true,
+    "cost_optimization": {
+      "enabled": true,
+      "target_hit_rate": 85,
+      "track_savings": true
+    }
+  },
+  "context_hints": {
+    "description": "Hints for when to load specific contexts",
+    "rules": [
+      {
+        "pattern": "create.*endpoint|new.*route|api.*endpoint",
+        "load": ["fastapi-endpoint.md", "BACKEND_IMPLEMENTATION_GUIDE.md"]
+      },
+      {
+        "pattern": "database|query|migration|model",
+        "load": ["neon-database-operations.md", "SQLALCHEMY.md"]
+      },
+      {
+        "pattern": "quality|qa|review|audit",
+        "load": ["quality-assurance-pipeline.md"]
+      },
+      {
+        "pattern": "celery|background|task.*queue|routing",
+        "load": ["task-routing-celery.md"]
+      },
+      {
+        "pattern": "pricing|cost|payment|earnings",
+        "load": ["dynamic-pricing.md"]
+      },
+      {
+        "pattern": "tenant|isolation|multi-tenant",
+        "load": ["COMPLETE_SAAS_ARCHITECTURE.md", "BACKEND_IMPLEMENTATION_GUIDE.md"]
+      }
+    ]
+  }
+}

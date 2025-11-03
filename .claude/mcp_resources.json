@@ -1,0 +1,69 @@
+{
+  "resources": [
+    {
+      "name": "project_architecture",
+      "uri": "file:///.claude/context/COMPLETE_SAAS_ARCHITECTURE.md",
+      "description": "Complete SaaS architecture including multi-tenant design, database schema, and system components",
+      "mimeType": "text/markdown",
+      "tags": ["architecture", "database", "multi-tenant", "core"]
+    },
+    {
+      "name": "backend_implementation",
+      "uri": "file:///.claude/context/BACKEND_IMPLEMENTATION_GUIDE.md",
+      "description": "Backend implementation patterns, code examples for FastAPI, SQLAlchemy, and service layer",
+      "mimeType": "text/markdown",
+      "tags": ["implementation", "fastapi", "sqlalchemy", "patterns"]
+    },
+    {
+      "name": "deployment_strategy",
+      "uri": "file:///.claude/context/DEPLOYMENT_AND_BUSINESS_STRATEGY.md",
+      "description": "Deployment infrastructure, business strategy, and DevOps practices",
+      "mimeType": "text/markdown",
+      "tags": ["deployment", "devops", "business"]
+    },
+    {
+      "name": "quick_start",
+      "uri": "file:///.claude/context/Quick_Start _Guide.md",
+      "description": "Quick start guide for project overview and getting started",
+      "mimeType": "text/markdown",
+      "tags": ["quickstart", "onboarding"]
+    },
+    {
+      "name": "sqlalchemy_patterns",
+      "uri": "file:///.claude/rules/SQLALCHEMY.md",
+      "description": "SQLAlchemy patterns and best practices for Neon PostgreSQL",
+      "mimeType": "text/markdown",
+      "tags": ["sqlalchemy", "database", "patterns", "neon"]
+    },
+    {
+      "name": "neon_postgresql_guide",
+      "uri": "file:///.claude/rules/neon-python-guide.md",
+      "description": "Neon PostgreSQL connection guide and asyncpg usage",
+      "mimeType": "text/markdown",
+      "tags": ["neon", "postgresql", "asyncpg", "connection"]
+    },
+    {
+      "name": "neon_sdk",
+      "uri": "file:///.claude/rules/neon-python-sdk.md",
+      "description": "Neon Python SDK reference",
+      "mimeType": "text/markdown",
+      "tags": ["neon", "sdk", "api"]
+    },
+    {
+      "name": "project_overview",
+      "uri": "file:///CLAUDE.md",
+      "description": "Main project overview, implemented features, and pending tasks",
+      "mimeType": "text/markdown",
+      "tags": ["overview", "features", "roadmap", "primary"]
+    }
+  ],
+  "caching_strategy": {
+    "frequently_accessed": [
+      "project_overview",
+      "backend_implementation",
+      "sqlalchemy_patterns"
+    ],
+    "cache_ttl_minutes": 60,
+    "preload_on_session_start": true
+  }
+}
